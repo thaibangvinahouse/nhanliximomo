@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Trang Lì Xì của Bằng Thái Hữu</title>
+  <style>
+    :root{--red:#e53935;--bg:#fff7f6;--card:#fff;--muted:#6b6b6b}
+    *{box-sizing:border-box}
+    body{font-family:system-ui,-apple-system,Segoe UI,Roboto,"Helvetica Neue",Arial;background:var(--bg);margin:0;padding:28px;display:flex;align-items:center;justify-content:center;height:100vh}
+    .wrap{width:980px;max-width:96%;display:grid;grid-template-columns:1fr 360px;gap:20px;align-items:start}
+    .card{background:var(--card);padding:18px;border-radius:12px;box-shadow:0 8px 28px rgba(0,0,0,.08)}
+    h1{margin:0 0 8px;font-size:20px}
+    p.lead{margin:6px 0 12px;color:var(--muted)}
+    .btn{display:inline-block;background:var(--red);color:#fff;padding:12px 16px;border-radius:10px;text-decoration:none;border:0;cursor:pointer;font-weight:600}
+    .socials{display:flex;gap:8px;margin-top:12px}
+    .socials a{display:inline-flex;align-items:center;gap:8px;text-decoration:none;color:inherit;padding:8px;border-radius:8px;border:1px solid #f0f0f0}
+    .socials svg{width:20px;height:20px;display:block}
+    .right .info{font-size:14px;color:var(--muted);margin-bottom:12px}
+    .placeholder{background:#fff5f5;border:1px dashed #ffd6d6;padding:8px;border-radius:8px;color:#b23b3b;font-size:13px}
+    .footer{margin-top:12px;font-size:13px;color:var(--muted)}
+    /* modal */
+    .modal-backdrop{position:fixed;inset:0;background:rgba(0,0,0,.45);display:none;align-items:center;justify-content:center;padding:20px;z-index:9999}
+    .modal{background:#fff;width:720px;max-width:100%;border-radius:12px;padding:18px;box-shadow:0 10px 40px rgba(0,0,0,.25)}
+    .modal h3{margin:0 0 6px}
+    .terms{max-height:320px;overflow:auto;padding:12px;border-radius:8px;border:1px solid #f1f1f1;background:#fafafa;margin-top:12px;font-size:14px;line-height:1.5}
+    .modal .actions{display:flex;gap:8px;justify-content:flex-end;margin-top:12px}
+    .btn-ghost{background:transparent;border:1px solid #ddd;padding:10px 12px;border-radius:8px;cursor:pointer}
+    /* small */
+    .muted{color:var(--muted);font-size:13px}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="card left">
+      <h1>Trang Lì Xì của Bằng Thái Hữu</h1>
+      <p class="lead">Chào mừng! Vượt link để nhận lì xì — nhớ đọc kỹ điều khoản trước khi tiếp tục.</p>
+
+      <div style="margin:14px 0">
+        <button id="overlinkBtn" class="btn">🎁 Vượt link để nhận Lì Xì</button>
+      </div>
+
+      <div class="footer muted">
+        <div><strong>Lưu ý:</strong> Trang web chỉ là giao diện nhận lì xì. Việc thanh toán thực tế được thực hiện qua MoMo hoặc trong nhóm Telegram tùy theo thông báo.</div>
+      </div>
+    </div>
+
+    <div class="card right">
+      <div class="info"><strong>Liên hệ</strong></div>
+      <div class="socials">
+        <!-- Facebook: thay đổi href ở data-href hoặc ở phần script -->
+        <a id="fbLink" href="#" target="_blank" rel="noopener" title="Facebook của Bằng Thái Hữu">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M22 12a10 10 0 10-11.5 9.9v-7h-2.3v-2.9h2.3V9.1c0-2.3 1.4-3.6 3.5-3.6 1 0 2 .074 2 .074v2.2h-1.1c-1.1 0-1.4.66-1.4 1.34v1.6h2.4l-.38 2.9h-2.02V21.9A10 10 0 0022 12z"/></svg>
+          <span>Facebook</span>
+        </a>
+
+        <!-- Telegram group -->
+        <a id="tgLink" href="#" target="_blank" rel="noopener" title="Nhóm Telegram săn lì xì">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.9 7.3l-1.7 8.1c-.1.4-.4.5-.8.3l-2.2-1.6-1.1 1.1c-.1.1-.2.2-.4.2l.2-3.1 5.6-5.04c.2-.2-.05-.3-.3-.2l-6.9 4.33-3.05-.95c-.4-.1-.4-.4.2-.6L16.9 9.3c.4-.1.7.1.6.0z"/></svg>
+          <span>Nhóm Telegram</span>
+        </a>
+      </div>
+
+      <div style="margin-top:12px">
+        <div class="info"><strong>Thông tin nhanh</strong></div>
+        <div class="placeholder">
+          Các link hiện đang là <strong>placeholder</strong>. Bạn có thể chèn link Facebook, Telegram và link "vượt" sau khi tải file về.
+        </div>
+
+        <div style="margin-top:12px" class="muted">Hướng dẫn nhanh: mở file, tìm các dòng `DATA_FB`, `DATA_TG`, `DATA_OVERLINK` trong phần script để thay bằng link của bạn.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal điều khoản -->
+  <div id="modalBackdrop" class="modal-backdrop" role="dialog" aria-modal="true" style="display:none">
+    <div class="modal" role="document">
+      <h3>Điều khoản & Điều kiện</h3>
+      <div class="muted">Trước khi vượt link để nhận lì xì, vui lòng đọc và đồng ý điều khoản:</div>
+      <div class="terms" id="termsText">
+        <!-- Nội dung điều khoản theo yêu cầu của bạn -->
+        <p><strong>Điều khoản:</strong></p>
+        <p>Lì xì sẽ được phân phát liên tục. Tiền lì xì sẽ được phát thông báo trong nhóm Telegram. Khi bạn bấm "Đồng ý" và vượt link, bạn xác nhận rằng:</p>
+        <ol>
+          <li>Các bạn vượt link là để ủng hộ (cung cấp nguồn thu) cho người tổ chức.</li>
+          <li>Người tổ chức có thể sử dụng tiền mà các bạn đóng góp/uyển chuyển (từ việc vượt link, donate, hoặc nguồn thu khác) để trả tiền lì xì cho các thành viên khác trong nhóm.</li>
+          <li>Không có gì bảo đảm rằng mỗi người vượt link sẽ nhận được tiền; việc phân phát tiền lì xì phụ thuộc vào quyết định và khả năng tài chính của người tổ chức.</li>
+          <li>Bằng việc bấm "Đồng ý", bạn đã đọc và đồng ý với toàn bộ điều khoản trên.</li>
+        </ol>
+        <p class="muted">Ghi chú: Đây là thông báo minh bạch về cách hoạt động — người dùng tự chịu trách nhiệm khi tham gia.</p>
+      </div>
+
+      <div class="actions">
+        <button id="cancelBtn" class="btn-ghost">Hủy</button>
+        <button id="agreeBtn" class="btn">Đồng ý & Vượt link</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // === THAY LINK TẠI ĐÂY (PLACEHOLDER) ===
+    // Thay các giá trị dưới bằng link thật sau khi tải file xuống
+    const DATA_FB = "https://facebook.com/your.profile.here"; // <--- Thay bằng link Facebook của bạn
+    const DATA_TG = "https://t.me/your-telegram-group"; // <--- Thay bằng link nhóm Telegram
+    const DATA_OVERLINK = "https://example.com/overlink"; // <--- Thay bằng link vượt link bạn muốn chuyển đến khi đồng ý
+    // =======================================
+
+    // Set up links (nếu để mặc định, sẽ là placeholder)
+    document.getElementById('fbLink').href = DATA_FB;
+    document.getElementById('tgLink').href = DATA_TG;
+
+    const overlinkBtn = document.getElementById('overlinkBtn');
+    const modalBackdrop = document.getElementById('modalBackdrop');
+    const cancelBtn = document.getElementById('cancelBtn');
+    const agreeBtn = document.getElementById('agreeBtn');
+
+    overlinkBtn.addEventListener('click', ()=>{
+      // Hiện modal điều khoản
+      modalBackdrop.style.display = 'flex';
+      // scroll top of terms
+      document.getElementById('termsText').scrollTop = 0;
+    });
+
+    cancelBtn.addEventListener('click', ()=>{
+      modalBackdrop.style.display = 'none';
+    });
+
+    agreeBtn.addEventListener('click', ()=>{
+      // Khi đồng ý, lưu log đơn giản trong localStorage (có thể dùng server nếu cần)
+      try{
+        const logs = JSON.parse(localStorage.getItem('lixi_click_logs_v1')||"{}");
+        const id = 'log_' + Date.now();
+        logs[id] = { time: new Date().toISOString(), action: 'agree_overlink', dest: DATA_OVERLINK };
+        localStorage.setItem('lixi_click_logs_v1', JSON.stringify(logs));
+      }catch(e){ /* ignore */ }
+
+      // Redirect đến trang vượt link (mở new tab để không đóng trang gốc)
+      // Bạn có thể đổi behavior thành window.location.href = DATA_OVERLINK để cùng tab
+      window.open(DATA_OVERLINK, '_blank', 'noopener');
+      // đóng modal
+      modalBackdrop.style.display = 'none';
+    });
+
+    // close modal when clicking outside
+    modalBackdrop.addEventListener('click', (e)=>{
+      if(e.target === modalBackdrop) modalBackdrop.style.display = 'none';
+    });
+
+    // keyboard: ESC to close
+    window.addEventListener('keydown', (e)=>{
+      if(e.key === 'Escape') modalBackdrop.style.display = 'none';
+    });
+  </script>
+</body>
+</html>
